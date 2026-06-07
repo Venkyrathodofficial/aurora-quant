@@ -9,12 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as StrategiesRouteImport } from './routes/strategies'
 import { Route as SignalsRouteImport } from './routes/signals'
 import { Route as PaperTradingRouteImport } from './routes/paper-trading'
 import { Route as MarketsRouteImport } from './routes/markets'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as IndexRouteImport } from './routes/index'
 
+const StrategiesRoute = StrategiesRouteImport.update({
+  id: '/strategies',
+  path: '/strategies',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignalsRoute = SignalsRouteImport.update({
   id: '/signals',
   path: '/signals',
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/markets': typeof MarketsRoute
   '/paper-trading': typeof PaperTradingRoute
   '/signals': typeof SignalsRoute
+  '/strategies': typeof StrategiesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/markets': typeof MarketsRoute
   '/paper-trading': typeof PaperTradingRoute
   '/signals': typeof SignalsRoute
+  '/strategies': typeof StrategiesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,33 @@ export interface FileRoutesById {
   '/markets': typeof MarketsRoute
   '/paper-trading': typeof PaperTradingRoute
   '/signals': typeof SignalsRoute
+  '/strategies': typeof StrategiesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/journal' | '/markets' | '/paper-trading' | '/signals'
+  fullPaths:
+    | '/'
+    | '/journal'
+    | '/markets'
+    | '/paper-trading'
+    | '/signals'
+    | '/strategies'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/journal' | '/markets' | '/paper-trading' | '/signals'
-  id: '__root__' | '/' | '/journal' | '/markets' | '/paper-trading' | '/signals'
+  to:
+    | '/'
+    | '/journal'
+    | '/markets'
+    | '/paper-trading'
+    | '/signals'
+    | '/strategies'
+  id:
+    | '__root__'
+    | '/'
+    | '/journal'
+    | '/markets'
+    | '/paper-trading'
+    | '/signals'
+    | '/strategies'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,10 +105,18 @@ export interface RootRouteChildren {
   MarketsRoute: typeof MarketsRoute
   PaperTradingRoute: typeof PaperTradingRoute
   SignalsRoute: typeof SignalsRoute
+  StrategiesRoute: typeof StrategiesRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/strategies': {
+      id: '/strategies'
+      path: '/strategies'
+      fullPath: '/strategies'
+      preLoaderRoute: typeof StrategiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signals': {
       id: '/signals'
       path: '/signals'
@@ -125,6 +161,7 @@ const rootRouteChildren: RootRouteChildren = {
   MarketsRoute: MarketsRoute,
   PaperTradingRoute: PaperTradingRoute,
   SignalsRoute: SignalsRoute,
+  StrategiesRoute: StrategiesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
