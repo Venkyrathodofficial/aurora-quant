@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as StrategiesRouteImport } from './routes/strategies'
 import { Route as SignalsRouteImport } from './routes/signals'
 import { Route as PaperTradingRouteImport } from './routes/paper-trading'
+import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as MarketsRouteImport } from './routes/markets'
 import { Route as JournalRouteImport } from './routes/journal'
 import { Route as AnalyticsRouteImport } from './routes/analytics'
@@ -31,6 +32,11 @@ const SignalsRoute = SignalsRouteImport.update({
 const PaperTradingRoute = PaperTradingRouteImport.update({
   id: '/paper-trading',
   path: '/paper-trading',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MarketsRoute = MarketsRouteImport.update({
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/analytics': typeof AnalyticsRoute
   '/journal': typeof JournalRoute
   '/markets': typeof MarketsRoute
+  '/notifications': typeof NotificationsRoute
   '/paper-trading': typeof PaperTradingRoute
   '/signals': typeof SignalsRoute
   '/strategies': typeof StrategiesRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByTo {
   '/analytics': typeof AnalyticsRoute
   '/journal': typeof JournalRoute
   '/markets': typeof MarketsRoute
+  '/notifications': typeof NotificationsRoute
   '/paper-trading': typeof PaperTradingRoute
   '/signals': typeof SignalsRoute
   '/strategies': typeof StrategiesRoute
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/analytics': typeof AnalyticsRoute
   '/journal': typeof JournalRoute
   '/markets': typeof MarketsRoute
+  '/notifications': typeof NotificationsRoute
   '/paper-trading': typeof PaperTradingRoute
   '/signals': typeof SignalsRoute
   '/strategies': typeof StrategiesRoute
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/analytics'
     | '/journal'
     | '/markets'
+    | '/notifications'
     | '/paper-trading'
     | '/signals'
     | '/strategies'
@@ -108,6 +118,7 @@ export interface FileRouteTypes {
     | '/analytics'
     | '/journal'
     | '/markets'
+    | '/notifications'
     | '/paper-trading'
     | '/signals'
     | '/strategies'
@@ -118,6 +129,7 @@ export interface FileRouteTypes {
     | '/analytics'
     | '/journal'
     | '/markets'
+    | '/notifications'
     | '/paper-trading'
     | '/signals'
     | '/strategies'
@@ -129,6 +141,7 @@ export interface RootRouteChildren {
   AnalyticsRoute: typeof AnalyticsRoute
   JournalRoute: typeof JournalRoute
   MarketsRoute: typeof MarketsRoute
+  NotificationsRoute: typeof NotificationsRoute
   PaperTradingRoute: typeof PaperTradingRoute
   SignalsRoute: typeof SignalsRoute
   StrategiesRoute: typeof StrategiesRoute
@@ -155,6 +168,13 @@ declare module '@tanstack/react-router' {
       path: '/paper-trading'
       fullPath: '/paper-trading'
       preLoaderRoute: typeof PaperTradingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/markets': {
@@ -201,6 +221,7 @@ const rootRouteChildren: RootRouteChildren = {
   AnalyticsRoute: AnalyticsRoute,
   JournalRoute: JournalRoute,
   MarketsRoute: MarketsRoute,
+  NotificationsRoute: NotificationsRoute,
   PaperTradingRoute: PaperTradingRoute,
   SignalsRoute: SignalsRoute,
   StrategiesRoute: StrategiesRoute,
