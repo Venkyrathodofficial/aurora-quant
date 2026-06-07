@@ -1,0 +1,123 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// We map to the Supabase auth.users table for reference if needed, 
+// or simply store the UUID as a String.
+// It's usually easier to just store user_id as a UUID string and let Supabase handle the auth.users table.
+
+model Portfolio {
+  id             String   @id @default(uuid())
+  user_id        String   @unique // References Supabase auth.users.id
+  balance        Float    @default(10000.0) // Initial paper trading balance
+  equity         Float    @default(10000.0)
+  realized_pnl   Float    @default(0.0)
+  unrealized_pnl Float    @default(0.0)
+  updated_at     DateTime @updatedAt
+  created_at     DateTime @default(now())
+
+  trades         Trade[]
+}
+
+model Trade {
+  id           String   @id @default(uuid())
+  user_id      String
+  portfolio_id String
+  portfolio    Portfolio @relation(fields: [portfolio_id], references: [id])
+  
+  asset        String   // "BTC/USD", "XAU/USD"
+  side         String   // "BUY", "SELL"
+  size         Float    // Position size
+  entry_price  Float
+  exit_price   Float?
+  stop_loss    Float?
+  take_profit  Float?
+  
+  status       String   // "OPEN", "CLOSED"
+  pnl          Float?   // Realized PnL when closed
+  
+  signal_id    String?
+  signal       Signal?  @relation(fields: [signal_id], references: [id])
+  
+  opened_at    DateTime @default(now())
+  closed_at    DateTime?
+}
+
+model Signal {
+  id          String   @id @default(uuid())
+  strategy    String   // "EmaCrossover", "RsiReversal", etc.
+  asset       String   // "BTC/USD", "XAU/USD"
+  direction   String   // "BUY", "SELL", "HOLD"
+  entry_price Float?
+  stop_loss   Float?
+  take_profit Float?
+  confidence  Float    // 0-100
+  reason      String?
+  
+  status      String   @default("ACTIVE") // "ACTIVE", "EXECUTED", "EXPIRED"
+  created_at  DateTime @default(now())
+
+  trades      Trade[]
+}
+
+model MarketData {
+  id         String   @id @default(uuid())
+  asset      String   // "BTC/USD", "XAU/USD"
+  timeframe  String   // "1m", "5m", "1h", "1d"
+  timestamp  DateTime
+  open       Float
+  high       Float
+  low        Float
+  close      Float
+  volume     Float
+
+  @@unique([asset, timeframe, timestamp])
+}
+
+model News {
+  id          String   @id @default(uuid())
+  source      String   // "CryptoPanic", "NewsAPI"
+  title       String
+  url         String
+  sentiment   Float?   // -1.0 to 1.0
+  publishedAt DateTime
+  created_at  DateTime @default(now())
+}
+
+model EconomicEvent {
+  id          String   @id @default(uuid())
+  title       String
+  country     String
+  impact      String   // "Low", "Medium", "High"
+  forecast    String?
+  actual      String?
+  previous    String?
+  date        DateTime
+  created_at  DateTime @default(now())
+}
+
+model Analytics {
+  id            String   @id @default(uuid())
+  strategy      String
+  asset         String
+  win_rate      Float    @default(0.0)
+  profit_factor Float    @default(0.0)
+  total_trades  Int      @default(0)
+  updated_at    DateTime @updatedAt
+}
+
+model Settings {
+  id                   String   @id @default(uuid())
+  user_id              String   @unique
+  theme                String   @default("dark")
+  notifications_enabled Boolean  @default(true)
+  risk_level           String   @default("medium") // "low", "medium", "high"
+  updated_at           DateTime @updatedAt
+}
