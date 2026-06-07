@@ -65,8 +65,8 @@ function Analytics() {
             <div />
             {["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((d) => <div key={d} className="text-[10px] text-muted-foreground text-center">{d}</div>)}
             {["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].map((m, mi) => (
-              <>
-                <div key={m} className="text-[10px] text-muted-foreground pr-2 self-center">{m}</div>
+              <Fragment key={m}>
+                <div className="text-[10px] text-muted-foreground pr-2 self-center">{m}</div>
                 {heatmap[mi].map((v, di) => {
                   const intensity = Math.min(1, Math.abs(v));
                   const pos = v >= 0;
@@ -78,7 +78,7 @@ function Analytics() {
                     />
                   );
                 })}
-              </>
+              </Fragment>
             ))}
           </div>
         </section>
