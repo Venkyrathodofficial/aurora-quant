@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { TopBar } from "@/components/top-bar";
 import { EquityChart, ReturnsBars } from "@/components/charts";
