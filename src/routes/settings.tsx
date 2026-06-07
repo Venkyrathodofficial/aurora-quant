@@ -82,8 +82,8 @@ function Settings() {
             </select>
           </Row>
           <Row label="Default chart timeframe">
-            <select className="text-xs rounded-md border border-border bg-background px-2 py-1.5">
-              <option>1H</option><option>4H</option><option selected>1D</option><option>1W</option>
+            <select defaultValue="1D" className="text-xs rounded-md border border-border bg-background px-2 py-1.5">
+              <option>1H</option><option>4H</option><option>1D</option><option>1W</option>
             </select>
           </Row>
           <Row label="Show benchmark on equity curve"><Switch defaultChecked /></Row>
